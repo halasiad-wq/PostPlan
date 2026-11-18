@@ -1,0 +1,20 @@
+name: CI
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env: { POSTGRES_DB: postplan_test, POSTGRES_USER: postplan, POSTGRES_PASSWORD: ci_password }
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U postplan -d postplan_test" --health-interval 5s --health-timeout 5s --health-retries 20
+    env:
+      DATABASE_URL: postgres://postplan:ci_password@localhost:5432/postplan_test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: cd backend && npm ci && npm run build && npm test
+      - run: cd frontend && npm ci && npm run build
