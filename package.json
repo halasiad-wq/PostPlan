@@ -1,0 +1,39 @@
+{
+  "name": "postplan-saas",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "dev": "node --import tsx scripts/dev.ts",
+    "build": "npm run build -w frontend && npm run build -w backend",
+    "start": "node --import tsx scripts/start.ts",
+    "typecheck": "npm run typecheck -w frontend && npm run build -w backend",
+    "check:env": "tsx scripts/check-env.ts",
+    "check:i18n": "node scripts/check-translations.mjs",
+    "test": "node --import tsx scripts/test.ts",
+    "test:browser": "npm run build && node --import tsx scripts/test.ts --browser",
+    "documents": "node scripts/documents/build.mjs",
+    "package:source": "node scripts/package-source.mjs",
+    "setup:docker": "node scripts/setup-docker.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.65.1",
+    "@types/node": "^26.6.6",
+    "@types/pg": "^8.23.1",
+    "embedded-postgres": "18.6.0-beta.19",
+    "exit-hook": "5.1.0",
+    "pdfjs-dist": "^6.5.438",
+    "pg": "^8.23.1",
+    "prettier": "^3.10.1",
+    "sharp": "^0.35.5",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

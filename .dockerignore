@@ -1,5 +1,12 @@
+node_modules
 **/node_modules
-**/dist
-**/.env
 .git
-*.log
+.env*
+**/.env*
+.data
+.work
+deliverables
+artifacts
+test-results
+**/dist
+**/*.log

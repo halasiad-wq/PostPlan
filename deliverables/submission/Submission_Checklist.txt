@@ -1,0 +1,21 @@
+PostPlan submission
+Hala Ersheid | 22410900
+Al-Quds University
+Distributed and Cloud Computing Lab
+
+Included:
+Project_Proposal.pdf
+System_Architecture.pdf
+Database_Design.pdf
+Final_Project_Report.pdf (includes full architecture and database sections)
+Presentation.pptx (editable, speaker notes)
+Teacher_Access.pdf
+Live_Demonstration_Guide.pdf
+Source code in PostPlan_Source.zip
+
+Separate study file: study/PostPlan_Study_Guide_AR_EN.pdf
+Editable report sources and verification evidence: sources/
+
+Local startup: npm ci, then npm run dev; http://localhost:3000
+No deployment, online URL or new repository invitation is claimed.
+Docker runtime was not tested on the preparation computer.

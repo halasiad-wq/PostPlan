@@ -1,0 +1,830 @@
+[
+  {
+    "table_name": "activity",
+    "column_name": "id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "activity",
+    "column_name": "workspace_id",
+    "data_type": "uuid",
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "activity",
+    "column_name": "actor_id",
+    "data_type": "uuid",
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "activity",
+    "column_name": "action",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "activity",
+    "column_name": "detail",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "activity",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "businesses",
+    "column_name": "id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "businesses",
+    "column_name": "user_id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "businesses",
+    "column_name": "name",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "businesses",
+    "column_name": "type",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "businesses",
+    "column_name": "audience",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "businesses",
+    "column_name": "platform",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "businesses",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "businesses",
+    "column_name": "workspace_id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "businesses",
+    "column_name": "description",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "businesses",
+    "column_name": "color",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "businesses",
+    "column_name": "image",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "checkouts",
+    "column_name": "id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "checkouts",
+    "column_name": "workspace_id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "checkouts",
+    "column_name": "plan_id",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "checkouts",
+    "column_name": "amount",
+    "data_type": "integer",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "checkouts",
+    "column_name": "status",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "checkouts",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "checkouts",
+    "column_name": "completed_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "invoices",
+    "column_name": "id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "invoices",
+    "column_name": "workspace_id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "invoices",
+    "column_name": "checkout_id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "invoices",
+    "column_name": "number",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "invoices",
+    "column_name": "plan_name",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "invoices",
+    "column_name": "amount",
+    "data_type": "integer",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "invoices",
+    "column_name": "currency",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "invoices",
+    "column_name": "period_start",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "invoices",
+    "column_name": "period_end",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "invoices",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "local_setup",
+    "column_name": "name",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "local_setup",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "media_assets",
+    "column_name": "id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "media_assets",
+    "column_name": "workspace_id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "media_assets",
+    "column_name": "uploaded_by",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "media_assets",
+    "column_name": "object_key",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "media_assets",
+    "column_name": "original_name",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "media_assets",
+    "column_name": "width",
+    "data_type": "integer",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "media_assets",
+    "column_name": "height",
+    "data_type": "integer",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "media_assets",
+    "column_name": "bytes",
+    "data_type": "integer",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "media_assets",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "notifications",
+    "column_name": "id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "notifications",
+    "column_name": "user_id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "notifications",
+    "column_name": "title",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "notifications",
+    "column_name": "body",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "notifications",
+    "column_name": "link",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "notifications",
+    "column_name": "read_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "notifications",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "plans",
+    "column_name": "id",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "plans",
+    "column_name": "name",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "plans",
+    "column_name": "amount",
+    "data_type": "integer",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "plans",
+    "column_name": "post_limit",
+    "data_type": "integer",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "plans",
+    "column_name": "business_limit",
+    "data_type": "integer",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "plans",
+    "column_name": "member_limit",
+    "data_type": "integer",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "plans",
+    "column_name": "analytics",
+    "data_type": "boolean",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "posts",
+    "column_name": "id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "posts",
+    "column_name": "user_id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "posts",
+    "column_name": "business_id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "posts",
+    "column_name": "week_start",
+    "data_type": "date",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "posts",
+    "column_name": "day_of_week",
+    "data_type": "smallint",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "posts",
+    "column_name": "title",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "posts",
+    "column_name": "caption",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "posts",
+    "column_name": "platform",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "posts",
+    "column_name": "promotion",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "posts",
+    "column_name": "status",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "posts",
+    "column_name": "likes",
+    "data_type": "integer",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "posts",
+    "column_name": "comments",
+    "data_type": "integer",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "posts",
+    "column_name": "reach",
+    "data_type": "integer",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "posts",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "posts",
+    "column_name": "workspace_id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "posts",
+    "column_name": "updated_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "posts",
+    "column_name": "approved_by",
+    "data_type": "uuid",
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "posts",
+    "column_name": "media_id",
+    "data_type": "uuid",
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "posts",
+    "column_name": "hashtags",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "posts",
+    "column_name": "language",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "rate_limits",
+    "column_name": "key",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "rate_limits",
+    "column_name": "count",
+    "data_type": "integer",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "rate_limits",
+    "column_name": "expires_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "recovery_keys",
+    "column_name": "user_id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "recovery_keys",
+    "column_name": "token_hash",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "recovery_keys",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "schema_migrations",
+    "column_name": "name",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "schema_migrations",
+    "column_name": "checksum",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "schema_migrations",
+    "column_name": "applied_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "sessions",
+    "column_name": "token_hash",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "sessions",
+    "column_name": "id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "sessions",
+    "column_name": "user_id",
+    "data_type": "uuid",
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "sessions",
+    "column_name": "csrf_token",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "sessions",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "sessions",
+    "column_name": "expires_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "subscriptions",
+    "column_name": "workspace_id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "subscriptions",
+    "column_name": "plan_id",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "subscriptions",
+    "column_name": "status",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "subscriptions",
+    "column_name": "period_end",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "subscriptions",
+    "column_name": "cancel_at_period_end",
+    "data_type": "boolean",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "subscriptions",
+    "column_name": "updated_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "team_invites",
+    "column_name": "id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "team_invites",
+    "column_name": "workspace_id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "team_invites",
+    "column_name": "email",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "team_invites",
+    "column_name": "role",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "team_invites",
+    "column_name": "token_hash",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "team_invites",
+    "column_name": "expires_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "team_invites",
+    "column_name": "used_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "team_invites",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "templates",
+    "column_name": "id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "templates",
+    "column_name": "workspace_id",
+    "data_type": "uuid",
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "templates",
+    "column_name": "name",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "templates",
+    "column_name": "category",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "templates",
+    "column_name": "title",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "templates",
+    "column_name": "caption",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "templates",
+    "column_name": "platform",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "templates",
+    "column_name": "language",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "templates",
+    "column_name": "image",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "templates",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "usage_events",
+    "column_name": "id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "usage_events",
+    "column_name": "workspace_id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "usage_events",
+    "column_name": "post_id",
+    "data_type": "uuid",
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "usage_events",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "users",
+    "column_name": "id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "users",
+    "column_name": "email",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "users",
+    "column_name": "name",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "users",
+    "column_name": "password_hash",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "users",
+    "column_name": "plan",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "users",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "users",
+    "column_name": "role",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "users",
+    "column_name": "active",
+    "data_type": "boolean",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "users",
+    "column_name": "workspace_id",
+    "data_type": "uuid",
+    "is_nullable": "YES"
+  },
+  {
+    "table_name": "workspaces",
+    "column_name": "id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "workspaces",
+    "column_name": "owner_id",
+    "data_type": "uuid",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "workspaces",
+    "column_name": "name",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "workspaces",
+    "column_name": "status",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "workspaces",
+    "column_name": "review_note",
+    "data_type": "text",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "workspaces",
+    "column_name": "trial_used",
+    "data_type": "boolean",
+    "is_nullable": "NO"
+  },
+  {
+    "table_name": "workspaces",
+    "column_name": "created_at",
+    "data_type": "timestamp with time zone",
+    "is_nullable": "NO"
+  }
+]

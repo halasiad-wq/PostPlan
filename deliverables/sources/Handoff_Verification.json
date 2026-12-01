@@ -1,0 +1,10 @@
+{
+  "checkedAt": "2026-11-26T19:11:18.367Z",
+  "status": "passed",
+  "freshExtraction": true,
+  "cleanNpmCi": true,
+  "developmentStartup": true,
+  "productionStartup": true,
+  "accountCreation": true,
+  "sessionAndBrandPersistAfterRestart": true
+}

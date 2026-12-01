@@ -1,29 +1,30 @@
-# Stage 1: build the React frontend
-FROM node:22-alpine AS web
-WORKDIR /app/frontend
-COPY frontend/package*.json ./
+FROM node:24-bookworm-slim AS build
+WORKDIR /app
+COPY package.json package-lock.json ./
+COPY backend/package.json backend/package.json
+COPY frontend/package.json frontend/package.json
 RUN npm ci
-COPY frontend ./
+COPY backend ./backend
+COPY frontend ./frontend
 RUN npm run build
 
-# Stage 2: compile the TypeScript API
-FROM node:22-alpine AS api
-WORKDIR /app/backend
-COPY backend/package*.json ./
-RUN npm ci
-COPY backend ./
-RUN npm run build && npm prune --omit=dev
-
-# Stage 3: small runtime image (API serves the built frontend)
-FROM node:22-alpine
-ENV NODE_ENV=production
+FROM node:24-bookworm-slim AS frontend
 WORKDIR /app
-COPY --from=api /app/backend/node_modules backend/node_modules
-COPY --from=api /app/backend/dist backend/dist
-COPY --from=api /app/backend/db backend/db
-COPY --from=api /app/backend/package.json backend/package.json
-COPY --from=web /app/frontend/dist frontend/dist
-WORKDIR /app/backend
+COPY --from=build --chown=node:node /app/frontend/dist ./frontend/dist
+COPY --chown=node:node scripts/frontend.ts ./scripts/frontend.ts
 USER node
-EXPOSE 8080
-CMD ["node", "dist/server.js"]
+ENV PORT=3000 HOST=0.0.0.0
+EXPOSE 3000
+CMD ["node","scripts/frontend.ts"]
+
+FROM node:24-bookworm-slim AS backend
+WORKDIR /app
+COPY --from=build /app/node_modules ./node_modules
+COPY --from=build /app/backend/package.json ./backend/package.json
+COPY --from=build /app/backend/dist ./backend/dist
+COPY --from=build /app/backend/db ./backend/db
+RUN mkdir -p /app/.data/uploads && chown -R node:node /app/.data
+USER node
+ENV PORT=8081 HOST=0.0.0.0 NODE_ENV=production
+EXPOSE 8081
+CMD ["node","backend/dist/server.js"]

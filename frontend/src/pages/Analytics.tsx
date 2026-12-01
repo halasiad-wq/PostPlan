@@ -1,43 +1,126 @@
-import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { api } from '../api';
-import { useAuth } from '../App';
-import type { Post } from '../types';
-import { Card, Empty, fmtDate, PageTitle, Spinner } from '../ui';
-
-interface Data { totals: { posts: number; likes: number; comments: number; reach: number; engagementRate: number }; best: Post[] }
-
+import { Link } from "react-router-dom";
+import {
+  ChartNoAxesCombined,
+  Heart,
+  MessageCircle,
+  Eye,
+  Percent,
+} from "lucide-react";
+import { useAuth } from "../App";
+import { useLanguage } from "../i18n";
+import { useData } from "../hooks";
+import { Card, Empty, ErrorState, PageTitle, Spinner } from "../ui";
 export default function Analytics() {
   const { user } = useAuth();
-  const [d, setD] = useState<Data | null>(null);
-  useEffect(() => { if (user.plan === 'pro') api<Data>('/analytics').then(setD); }, [user.plan]);
-
-  if (user.plan !== 'pro') return (
-    <><PageTitle title="Analytics" /><Card className="text-center py-10"><div className="text-4xl mb-2">🔒</div>
-      <p className="font-bold">Analytics is a Pro feature</p><p className="text-sm text-mute mb-4">See which posts perform best and what your audience loves.</p>
-      <Link to="/plan" className="inline-block rounded-lg bg-gold px-4 py-2 text-sm font-semibold">See Pro plan</Link></Card></>
+  const { t } = useLanguage();
+  const { data, error, loading, reload } = useData(
+    user.plan === "free" ? "/dashboard" : "/analytics",
   );
-  if (!d) return <Spinner />;
-  const max = Math.max(1, ...d.best.map((p) => p.engagement));
-  const stats: [string, string | number][] = [['Published posts', d.totals.posts], ['Likes', d.totals.likes], ['Comments', d.totals.comments], ['Reach', d.totals.reach], ['Engagement rate', `${d.totals.engagementRate}%`]];
+  if (user.plan === "free")
+    return (
+      <>
+        <PageTitle title={t("Performance")} />
+        <Card>
+          <Empty>
+            <ChartNoAxesCombined size={34} />
+            <h2>{t("Unlock performance tracking")}</h2>
+            <p>
+              {t(
+                "Pro and Studio include manually recorded results and comparisons.",
+              )}
+            </p>
+            {user.role === "owner" && (
+              <Link className="button primary" to="/plan">
+                {t("Choose a plan")}
+              </Link>
+            )}
+          </Empty>
+        </Card>
+      </>
+    );
+  if (loading) return <Spinner />;
+  if (error) return <ErrorState error={error} retry={reload} />;
+  const max = Math.max(1, ...data.platforms.map((p: any) => p.engagement));
   return (
     <>
-      <PageTitle title="Analytics" sub="Based on the numbers you enter for published posts." />
-      <div className="grid gap-3 grid-cols-2 md:grid-cols-5 mb-6">
-        {stats.map(([l, v]) => <Card key={l}><div className="text-2xl font-extrabold">{v}</div><div className="text-xs text-mute">{l}</div></Card>)}
+      <PageTitle
+        title={t("Performance")}
+        sub={t("See what starts a conversation.")}
+      />
+      <div className="notice neutral">
+        {t(
+          "No social accounts are connected. Enter the numbers from your social platform.",
+        )}
       </div>
-      <h2 className="font-bold mb-3">Best performing content</h2>
-      {d.best.length === 0 ? <Empty>No data yet. Mark a post as published in the <Link to="/posts" className="text-brand underline font-semibold">Posts</Link> page and enter its likes, comments and reach.</Empty> : (
-        <Card className="grid gap-4">
-          {d.best.map((p, i) => (
-            <div key={p.id}>
-              <div className="flex justify-between gap-2 text-sm"><span className="font-semibold truncate">{i + 1}. {p.title}</span><span className="text-mute shrink-0">{p.engagement} engagements</span></div>
-              <div className="h-2.5 rounded-full bg-brand-soft mt-1.5 overflow-hidden"><div className="h-full bg-brand" style={{ width: `${(p.engagement / max) * 100}%` }} /></div>
-              <div className="text-xs text-mute mt-1">{fmtDate(p.date)} · {p.platform} · {p.likes} likes · {p.comments} comments · {p.reach} reach</div>
+      <div className="stats-grid">
+        {[
+          [Heart, data.totals.likes, "Likes"],
+          [MessageCircle, data.totals.comments, "Comments"],
+          [Eye, data.totals.reach, "Reach"],
+          [Percent, data.totals.engagementRate + "%", "Engagement rate"],
+        ].map(([Icon, value, label]: any) => (
+          <div className="stat" key={label}>
+            <div className="stat-icon">
+              <Icon size={20} />
+            </div>
+            <div className="stat-label">{t(label)}</div>
+            <div className="stat-value">{value}</div>
+          </div>
+        ))}
+      </div>
+      <div className="dashboard-grid">
+        <Card>
+          <h2>{t("Top content")}</h2>
+          {data.best.length ? (
+            <div className="table-scroll">
+              <table>
+                <thead>
+                  <tr>
+                    <th>{t("Content")}</th>
+                    <th>{t("Likes")}</th>
+                    <th>{t("Comments")}</th>
+                    <th>{t("Reach")}</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {data.best.map((p: any) => (
+                    <tr key={p.id}>
+                      <td>
+                        <strong>{p.title}</strong>
+                        <small>
+                          {p.businessName} · {p.platform}
+                        </small>
+                      </td>
+                      <td>{p.likes}</td>
+                      <td>{p.comments}</td>
+                      <td>{p.reach}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+          ) : (
+            <Empty>{t("No results yet.")}</Empty>
+          )}
+        </Card>
+        <Card>
+          <h2>{t("Engagement by platform")}</h2>
+          {data.platforms.map((p: any) => (
+            <div className="chart-row" key={p.platform}>
+              <span>{p.platform}</span>
+              <div className="chart-bar">
+                <div style={{ width: (p.engagement / max) * 100 + "%" }} />
+              </div>
+              <strong>{p.engagement}</strong>
             </div>
           ))}
+          <small>
+            {t(
+              "Engagement = likes + comments. Rate = engagement ÷ reach × 100.",
+            )}
+          </small>
         </Card>
-      )}
+      </div>
     </>
   );
 }

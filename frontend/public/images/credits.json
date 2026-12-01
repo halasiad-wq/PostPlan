@@ -1,0 +1,112 @@
+[
+  {
+    "file": "coffee-cup.webp",
+    "author": "Nathan Dumlao",
+    "page": "https://unsplash.com/photos/cappuccino-coffee-in-mug-tA90pRfL2gM",
+    "license": "https://unsplash.com/license",
+    "imageUrl": "https://images.unsplash.com/photo-1497636577773-f1231844b336",
+    "width": 800,
+    "height": 1200,
+    "bytes": 49336,
+    "title": "coffee cup"
+  },
+  {
+    "file": "cafe-counter.webp",
+    "author": "Johan Mouchet",
+    "page": "https://unsplash.com/photos/people-working-and-socializing-at-a-modern-cafe-counter-STEBOigeO60",
+    "license": "https://unsplash.com/license",
+    "imageUrl": "https://images.unsplash.com/photo-1764391836704-8053c8a6e209",
+    "width": 800,
+    "height": 1200,
+    "bytes": 196422,
+    "title": "cafe counter"
+  },
+  {
+    "file": "artisan-bread.webp",
+    "author": "Patrick Fore",
+    "page": "https://unsplash.com/photos/selective-photo-of-baked-pastry-16Vfy9BfLio",
+    "license": "https://unsplash.com/license",
+    "imageUrl": "https://images.unsplash.com/photo-1504469288085-feb62ad2903d",
+    "width": 1000,
+    "height": 667,
+    "bytes": 59646,
+    "title": "artisan bread"
+  },
+  {
+    "file": "skincare-products.webp",
+    "author": "Omar Lopez",
+    "page": "https://unsplash.com/photos/a-white-shelf-filled-with-lots-of-different-types-of-skin-care-products-rqGt9Ojb4rU",
+    "license": "https://unsplash.com/license",
+    "imageUrl": "https://images.unsplash.com/photo-1687293375398-65aadbb792d1",
+    "width": 800,
+    "height": 1200,
+    "bytes": 35888,
+    "title": "skincare products"
+  },
+  {
+    "file": "boutique.webp",
+    "author": "Jie Yeu Teoh",
+    "page": "https://unsplash.com/photos/stylish-boutique-interior-with-clothing-racks-plants-and-warm-lighting-uNnx31GSPxk",
+    "license": "https://unsplash.com/license",
+    "imageUrl": "https://images.unsplash.com/photo-1784537642955-9d371c0cbf91",
+    "width": 1000,
+    "height": 663,
+    "bytes": 80718,
+    "title": "boutique"
+  },
+  {
+    "file": "flowers.webp",
+    "author": "mk. s",
+    "page": "https://unsplash.com/photos/a-close-up-of-a-bunch-of-flowers-SJISpkPZ7UU",
+    "license": "https://unsplash.com/license",
+    "imageUrl": "https://images.unsplash.com/photo-1674017326482-2bc34041f123",
+    "width": 900,
+    "height": 1200,
+    "bytes": 82230,
+    "title": "flowers"
+  },
+  {
+    "file": "plants.webp",
+    "author": "Pratik Gupta",
+    "page": "https://unsplash.com/photos/a-group-of-potted-plants-sitting-on-top-of-a-table-wLFXfUTWQAI",
+    "license": "https://unsplash.com/license",
+    "imageUrl": "https://images.unsplash.com/photo-1648900569993-c39d04a969ff",
+    "width": 675,
+    "height": 1200,
+    "bytes": 61112,
+    "title": "plants"
+  },
+  {
+    "file": "handmade-ceramics.webp",
+    "author": "Martin Baron",
+    "page": "https://unsplash.com/photos/ceramic-bowls-and-vases-on-a-shelf-EgRT1F8VOTs",
+    "license": "https://unsplash.com/license",
+    "imageUrl": "https://images.unsplash.com/photo-1759847365004-8c17665602a6",
+    "width": 800,
+    "height": 1200,
+    "bytes": 24302,
+    "title": "handmade ceramics"
+  },
+  {
+    "file": "food-bowl.webp",
+    "author": "S O C I A L . C U T",
+    "page": "https://unsplash.com/photos/cooked-food-on-white-ceramic-bowls-mqm2iZcYci4",
+    "license": "https://unsplash.com/license",
+    "imageUrl": "https://images.unsplash.com/photo-1609796570327-f2fe3127cf9a",
+    "width": 800,
+    "height": 1200,
+    "bytes": 165702,
+    "title": "food bowl"
+  },
+  {
+    "file": "creative-workspace.webp",
+    "author": "ergonofis",
+    "page": "https://unsplash.com/photos/a-desk-with-a-laptop-and-a-mouse-on-it-wsEmlnUEaoA",
+    "license": "https://unsplash.com/license",
+    "imageUrl": "https://images.unsplash.com/photo-1623177578688-ee67cfc19428",
+    "width": 800,
+    "height": 1200,
+    "bytes": 70036,
+    "title": "creative workspace"
+  }
+]

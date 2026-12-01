@@ -1,44 +1,263 @@
-import { useCallback, useEffect, useState } from 'react';
-import { api } from '../api';
-import { PLATFORMS, STATUSES, type Business, type Post } from '../types';
-import { Card, Empty, fmtDate, inputCls, PageTitle, Spinner, StatusBadge } from '../ui';
-import PostModal from './PostModal';
-
+import { useEffect, useState } from "react";
+import { useSearchParams } from "react-router-dom";
+import { Plus, Download, ChartNoAxesCombined, Copy } from "lucide-react";
+import { useAuth } from "../App";
+import { useLanguage } from "../i18n";
+import { useData } from "../hooks";
+import { PLATFORMS, STATUSES, type Post, type Business } from "../types";
+import {
+  Btn,
+  Card,
+  Empty,
+  ErrorState,
+  PageTitle,
+  Spinner,
+  StatusBadge,
+  fmtDate,
+  inputCls,
+  copyText,
+  useToast,
+  message,
+} from "../ui";
+import PostModal, { MetricsModal } from "./PostModal";
 export default function Posts() {
-  const [posts, setPosts] = useState<Post[] | null>(null);
-  const [biz, setBiz] = useState<Business[]>([]);
-  const [f, setF] = useState({ q: '', status: '', platform: '', sort: 'date' });
-  const [edit, setEdit] = useState<Post | null>(null);
-
-  const load = useCallback(() => {
-    const qs = new URLSearchParams(Object.entries(f).filter(([, v]) => v)).toString();
-    api<Post[]>(`/posts?${qs}`).then(setPosts);
-  }, [f]);
-  useEffect(() => { const t = setTimeout(load, 200); return () => clearTimeout(t); }, [load]);
-  useEffect(() => { api<Business[]>('/businesses').then(setBiz); }, []);
-
+  const { canWrite, isOwner, user } = useAuth();
+  const { t, language } = useLanguage();
+  const toast = useToast();
+  const [params] = useSearchParams();
+  const [status, setStatus] = useState(params.get("status") || ""),
+    [brand, setBrand] = useState(""),
+    [platform, setPlatform] = useState(""),
+    [q, setQ] = useState(""),
+    [search, setSearch] = useState(""),
+    [sort, setSort] = useState("newest"),
+    [page, setPage] = useState(1),
+    [post, setPost] = useState<Post | undefined>(),
+    [creating, setCreating] = useState(false),
+    [metrics, setMetrics] = useState<Post | undefined>();
+  useEffect(() => {
+    const timer = setTimeout(() => setSearch(q), 250);
+    return () => clearTimeout(timer);
+  }, [q]);
+  useEffect(() => setPage(1), [status, brand, platform, search, sort]);
+  const { data: brands } = useData<Business[]>("/businesses");
+  const query = new URLSearchParams({
+    sort,
+    page: String(page),
+    pageSize: "12",
+    ...(status ? { status } : {}),
+    ...(brand ? { businessId: brand } : {}),
+    ...(platform ? { platform } : {}),
+    ...(search ? { q: search } : {}),
+  });
+  const {
+    data: posts,
+    error,
+    loading,
+    reload,
+  } = useData<Post[]>("/posts?" + query);
   return (
     <>
-      <PageTitle title="All posts" sub="Search, filter and sort everything you have planned." />
-      <Card className="mb-4 grid gap-3 sm:grid-cols-4">
-        <input aria-label="Search" className={`${inputCls} sm:col-span-1`} placeholder="Search title or caption" value={f.q} onChange={(e) => setF({ ...f, q: e.target.value })} />
-        <select aria-label="Status" className={inputCls} value={f.status} onChange={(e) => setF({ ...f, status: e.target.value })}><option value="">All statuses</option>{STATUSES.map((s) => <option key={s}>{s}</option>)}</select>
-        <select aria-label="Platform" className={inputCls} value={f.platform} onChange={(e) => setF({ ...f, platform: e.target.value })}><option value="">All platforms</option>{PLATFORMS.map((p) => <option key={p}>{p}</option>)}</select>
-        <select aria-label="Sort" className={inputCls} value={f.sort} onChange={(e) => setF({ ...f, sort: e.target.value })}>
-          <option value="date">Sort: post date</option><option value="newest">Newest created</option><option value="oldest">Oldest created</option><option value="engagement">Best engagement</option></select>
-      </Card>
-      {!posts ? <Spinner /> : posts.length === 0 ? <Empty>No posts match. Generate a plan from the Calendar page.</Empty> : (
-        <div className="grid gap-2">
+      <PageTitle
+        title={t("Content library")}
+        sub={t("A home for ideas, drafts and finished work.")}
+      >
+        <a className="button ghost" href="/api/exports/posts" download>
+          <Download size={17} />
+          {t("Export CSV")}
+        </a>
+        {canWrite && (
+          <Btn disabled={!brands?.length} onClick={() => setCreating(true)}>
+            <Plus size={17} />
+            {t("New post")}
+          </Btn>
+        )}
+      </PageTitle>
+      <div className="filterbar">
+        <input
+          className={inputCls + " search-input"}
+          type="search"
+          placeholder={t("Search content")}
+          aria-label={t("Search content")}
+          maxLength={100}
+          value={q}
+          onChange={(e) => setQ(e.target.value)}
+        />
+        <select
+          className={inputCls}
+          aria-label={t("Brand")}
+          value={brand}
+          onChange={(e) => setBrand(e.target.value)}
+        >
+          <option value="">{t("All brands")}</option>
+          {brands?.map((b) => (
+            <option key={b.id} value={b.id}>
+              {b.name}
+            </option>
+          ))}
+        </select>
+        <select
+          className={inputCls}
+          aria-label={t("Status")}
+          value={status}
+          onChange={(e) => setStatus(e.target.value)}
+        >
+          <option value="">{t("All statuses")}</option>
+          {STATUSES.map((s) => (
+            <option key={s} value={s}>
+              {t(s)}
+            </option>
+          ))}
+        </select>
+        <select
+          className={inputCls}
+          aria-label={t("Platform")}
+          value={platform}
+          onChange={(e) => setPlatform(e.target.value)}
+        >
+          <option value="">{t("All platforms")}</option>
+          {PLATFORMS.map((p) => (
+            <option key={p}>{p}</option>
+          ))}
+        </select>
+        <select
+          className={inputCls}
+          aria-label={t("Content date")}
+          value={sort}
+          onChange={(e) => setSort(e.target.value)}
+        >
+          {[
+            ["newest", "Newest first"],
+            ["oldest", "Oldest first"],
+            ["date", "Content date"],
+            ["engagement", "Most engagement"],
+          ].map(([v, l]) => (
+            <option value={v} key={v}>
+              {t(l)}
+            </option>
+          ))}
+        </select>
+      </div>
+      {loading ? (
+        <Spinner />
+      ) : error ? (
+        <ErrorState error={error} retry={reload} />
+      ) : !posts?.length ? (
+        <Empty>{t("No results yet.")}</Empty>
+      ) : (
+        <div className="post-grid">
           {posts.map((p) => (
-            <button key={p.id} onClick={() => setEdit(p)} className="text-left rounded-xl border border-line bg-white p-4 hover:bg-brand-soft">
-              <div className="flex items-center justify-between gap-2"><b>{p.title}</b><StatusBadge status={p.status} /></div>
-              <div className="text-xs text-mute mt-0.5">{fmtDate(p.date)} · {p.platform} · {p.businessName}{p.status === 'published' && p.engagement > 0 ? ` · ${p.engagement} engagements` : ''}</div>
-              <p className="text-sm text-mute line-clamp-2 mt-1">{p.caption}</p>
-            </button>
+            <Card className="post-card" key={p.id}>
+              <img
+                className="post-image"
+                alt=""
+                loading="lazy"
+                src={
+                  p.mediaId
+                    ? "/api/media/" + p.mediaId
+                    : p.businessImage || "/images/coffee-cup.webp"
+                }
+                width="350"
+                height="160"
+              />
+              <div className="post-card-body">
+                <div className="post-meta">
+                  <span>{p.businessName}</span>
+                  <StatusBadge status={p.status} />
+                </div>
+                <h3>
+                  <button
+                    style={{
+                      border: 0,
+                      background: "none",
+                      padding: 0,
+                      textAlign: "start",
+                      fontWeight: "inherit",
+                    }}
+                    onClick={() => setPost(p)}
+                  >
+                    {p.title}
+                  </button>
+                </h3>
+                <p dir="auto">{p.caption}</p>
+                <div className="post-meta">
+                  <span className="platform-tag">{p.platform}</span>
+                  <span>{fmtDate(p.date, language)}</span>
+                </div>
+              </div>
+              <div className="post-foot">
+                <button className="text-link" onClick={() => setPost(p)}>
+                  {t(canWrite ? "Edit" : "View post")}
+                </button>
+                <div className="actions">
+                  <button
+                    className="icon-button"
+                    title={t("Copy caption")}
+                    aria-label={t("Copy caption")}
+                    onClick={async () => {
+                      try {
+                        await copyText(p.caption + "\n\n" + p.hashtags);
+                        toast("ok", t("Content copied."));
+                      } catch (e) {
+                        toast("err", message(e));
+                      }
+                    }}
+                  >
+                    <Copy size={16} />
+                  </button>
+                  {isOwner &&
+                    user.plan !== "free" &&
+                    p.status === "published" && (
+                      <button
+                        className="icon-button"
+                        aria-label={t("Record results")}
+                        onClick={() => setMetrics(p)}
+                      >
+                        <ChartNoAxesCombined size={16} />
+                      </button>
+                    )}
+                </div>
+              </div>
+            </Card>
           ))}
         </div>
       )}
-      {edit && <PostModal post={edit} businesses={biz} onClose={() => setEdit(null)} onChanged={load} />}
+      <div className="pagination">
+        <Btn
+          variant="ghost"
+          disabled={page === 1 || loading}
+          onClick={() => setPage((x) => x - 1)}
+        >
+          {t("Previous")}
+        </Btn>
+        <small>
+          {t("Page")} {page}
+        </small>
+        <Btn
+          variant="ghost"
+          disabled={!posts || posts.length < 12 || loading}
+          onClick={() => setPage((x) => x + 1)}
+        >
+          {t("Next")}
+        </Btn>
+      </div>
+      {(post || creating) && (
+        <PostModal
+          post={post}
+          onClose={() => {
+            setPost(undefined);
+            setCreating(false);
+          }}
+          onSaved={reload}
+        />
+      )}{" "}
+      {metrics && (
+        <MetricsModal
+          post={metrics}
+          onClose={() => setMetrics(undefined)}
+          onSaved={reload}
+        />
+      )}
     </>
   );
 }

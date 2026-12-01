@@ -1,93 +1,302 @@
-import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
-import type { Status } from './types';
-
-// ---------- toasts ----------
-type Toast = { id: number; kind: 'ok' | 'err'; text: string };
-const ToastCtx = createContext<(kind: 'ok' | 'err', text: string) => void>(() => {});
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  type ReactNode,
+  useId,
+  Children,
+  isValidElement,
+  cloneElement,
+} from "react";
+import {
+  X,
+  LoaderCircle,
+  CheckCircle2,
+  AlertCircle,
+  Inbox,
+} from "lucide-react";
+import { useLanguage } from "./i18n";
+import type { Status } from "./types";
+const ToastCtx = createContext<(kind: "ok" | "err", text: string) => void>(
+  () => {},
+);
 export const useToast = () => useContext(ToastCtx);
 export function ToastProvider({ children }: { children: ReactNode }) {
-  const [items, setItems] = useState<Toast[]>([]);
-  const push = useCallback((kind: 'ok' | 'err', text: string) => {
+  const [items, setItems] = useState<
+    { id: number; kind: string; text: string }[]
+  >([]);
+  const push = useCallback((kind: "ok" | "err", text: string) => {
     const id = Date.now() + Math.random();
-    setItems((x) => [...x, { id, kind, text }]);
-    setTimeout(() => setItems((x) => x.filter((t) => t.id !== id)), 4000);
+    setItems((s) => [...s.slice(-3), { id, kind, text }]);
+    setTimeout(() => setItems((s) => s.filter((t) => t.id !== id)), 5500);
   }, []);
   return (
     <ToastCtx.Provider value={push}>
       {children}
-      <div className="fixed top-4 right-4 z-[60] flex flex-col gap-2" role="status" aria-live="polite">
-        {items.map((t) => (
-          <div key={t.id} className={`rounded-lg px-4 py-3 text-sm shadow-lg text-white ${t.kind === 'ok' ? 'bg-brand' : 'bg-red-600'}`}>{t.text}</div>
+      <div className="toasts" aria-live="polite" role="status">
+        {items.map((x) => (
+          <div className={"toast " + x.kind} key={x.id}>
+            {x.kind === "ok" ? (
+              <CheckCircle2 size={20} />
+            ) : (
+              <AlertCircle size={20} />
+            )}
+            <span>{x.text}</span>
+          </div>
         ))}
       </div>
     </ToastCtx.Provider>
   );
 }
-
-// ---------- primitives ----------
-export const inputCls = 'w-full rounded-lg border border-line bg-white px-3 py-2 text-sm';
-export function Field({ label, error, children }: { label: string; error?: string; children: ReactNode }) {
+export const inputCls = "input";
+export function Field({
+  label,
+  error,
+  children,
+}: {
+  label: string;
+  error?: string;
+  children: ReactNode;
+}) {
+  const id = useId();
   return (
-    <label className="flex flex-col gap-1 text-sm text-mute">
-      {label}{children}
-      {error && <span className="text-red-600 text-xs">{error}</span>}
+    <label className="field">
+      <span id={id}>{label}</span>
+      {Children.map(children, (child) =>
+        isValidElement(child) &&
+        typeof child.type === "string" &&
+        ["input", "textarea", "select"].includes(child.type)
+          ? cloneElement(child as React.ReactElement<any>, {
+              "aria-labelledby": id,
+            })
+          : child,
+      )}
+      {error && <small className="error-text">{error}</small>}
     </label>
   );
 }
-export function Btn({ variant = 'primary', className = '', ...p }: React.ButtonHTMLAttributes<HTMLButtonElement> & { variant?: 'primary' | 'ghost' | 'danger' | 'gold' }) {
-  const v = {
-    primary: 'bg-brand text-white hover:bg-brand-dark', ghost: 'bg-white border border-line text-ink hover:bg-brand-soft',
-    danger: 'bg-red-600 text-white hover:bg-red-700', gold: 'bg-gold text-ink hover:brightness-95',
-  }[variant];
-  return <button {...p} className={`rounded-lg px-4 py-2 text-sm font-semibold disabled:opacity-50 disabled:cursor-not-allowed ${v} ${className}`} />;
+export function Btn({
+  variant = "primary",
+  className = "",
+  ...p
+}: React.ButtonHTMLAttributes<HTMLButtonElement> & {
+  variant?: "primary" | "ghost" | "danger" | "gold";
+}) {
+  return <button {...p} className={"button " + variant + " " + className} />;
 }
-export const Card = ({ children, className = '' }: { children: ReactNode; className?: string }) =>
-  <div className={`rounded-xl border border-line bg-white p-4 ${className}`}>{children}</div>;
-export const Spinner = () => <div className="p-10 text-center text-mute" role="status">Loading...</div>;
-export const Empty = ({ children }: { children: ReactNode }) =>
-  <div className="rounded-xl border border-dashed border-line p-10 text-center text-mute">{children}</div>;
-export const PageTitle = ({ title, sub, children }: { title: string; sub?: string; children?: ReactNode }) => (
-  <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
-    <div><h1 className="text-2xl font-extrabold">{title}</h1>{sub && <p className="text-mute text-sm">{sub}</p>}</div>{children}
-  </div>
-);
-const BADGE: Record<Status, string> = { draft: 'bg-slate-100 text-slate-700', scheduled: 'bg-amber-100 text-amber-800', published: 'bg-brand-soft text-brand-dark' };
-export const StatusBadge = ({ status }: { status: Status }) =>
-  <span className={`rounded-full px-2 py-0.5 text-xs font-semibold capitalize ${BADGE[status]}`}>{status}</span>;
-
-export function Modal({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
-  useEffect(() => {
-    const h = (e: KeyboardEvent) => e.key === 'Escape' && onClose();
-    window.addEventListener('keydown', h); return () => window.removeEventListener('keydown', h);
-  }, [onClose]);
+export const Card = ({
+  children,
+  className = "",
+}: {
+  children: ReactNode;
+  className?: string;
+}) => <div className={"card " + className}>{children}</div>;
+export function Spinner() {
+  const { t } = useLanguage();
   return (
-    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-black/40 p-0 sm:p-4" onMouseDown={(e) => e.target === e.currentTarget && onClose()}>
-      <div role="dialog" aria-modal="true" aria-label={title} className="w-full max-w-lg max-h-[92vh] overflow-y-auto rounded-t-2xl sm:rounded-2xl bg-white p-5">
-        <div className="mb-4 flex items-center justify-between"><h2 className="text-lg font-bold">{title}</h2>
-          <button onClick={onClose} aria-label="Close" className="text-mute text-xl leading-none">×</button></div>
+    <div className="loading" role="status">
+      <LoaderCircle size={24} className="spin" />
+      {t("Loading…")}
+    </div>
+  );
+}
+export function Empty({ children }: { children: ReactNode }) {
+  return (
+    <div className="empty">
+      <Inbox size={30} />
+      <div>{children}</div>
+    </div>
+  );
+}
+export function PageTitle({
+  title,
+  sub,
+  children,
+}: {
+  title: string;
+  sub?: string;
+  children?: ReactNode;
+}) {
+  return (
+    <div className="page-title">
+      <div>
+        <h1>{title}</h1>
+        {sub && <p>{sub}</p>}
+      </div>
+      <div className="actions">{children}</div>
+    </div>
+  );
+}
+export function StatusBadge({ status }: { status: Status | string }) {
+  const { t } = useLanguage();
+  return <span className={"badge status-" + status}>{t(status)}</span>;
+}
+export function Modal({
+  title,
+  onClose,
+  children,
+}: {
+  title: string;
+  onClose: () => void;
+  children: ReactNode;
+}) {
+  const { t } = useLanguage();
+  const ref = useRef<HTMLDivElement>(null);
+  const close = useRef(onClose);
+  close.current = onClose;
+  useEffect(() => {
+    const before = document.activeElement as HTMLElement;
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const el = ref.current!;
+    const controls = () =>
+      Array.from(
+        el.querySelectorAll<HTMLElement>(
+          'button:not(:disabled),input:not(:disabled),select:not(:disabled),textarea:not(:disabled),a[href],[tabindex="0"]',
+        ),
+      );
+    controls()[0]?.focus();
+    const h = (e: KeyboardEvent) => {
+      if (Array.from(document.querySelectorAll(".modal")).at(-1) !== el) return;
+      if (e.key === "Escape") close.current();
+      if (e.key === "Tab") {
+        const list = controls(),
+          first = list[0],
+          last = list[list.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last?.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first?.focus();
+        }
+      }
+    };
+    document.addEventListener("keydown", h);
+    return () => {
+      document.removeEventListener("keydown", h);
+      document.body.style.overflow = overflow;
+      before?.focus();
+    };
+  }, []);
+  return (
+    <div
+      className="modal-backdrop"
+      onMouseDown={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        className="modal"
+        role="dialog"
+        aria-modal="true"
+        aria-label={title}
+        ref={ref}
+      >
+        <div className="modal-head">
+          <h2>{title}</h2>
+          <button
+            className="icon-button"
+            onClick={onClose}
+            aria-label={t("Close")}
+          >
+            <X size={21} />
+          </button>
+        </div>
         {children}
       </div>
     </div>
   );
 }
-export function Confirm({ title, text, confirmLabel, onConfirm, onClose }: { title: string; text: string; confirmLabel: string; onConfirm: () => void | Promise<void>; onClose: () => void }) {
+export function Confirm({
+  title,
+  text,
+  confirmLabel,
+  onConfirm,
+  onClose,
+}: {
+  title: string;
+  text: string;
+  confirmLabel: string;
+  onConfirm: () => void | Promise<void>;
+  onClose: () => void;
+}) {
+  const { t } = useLanguage();
   const [busy, setBusy] = useState(false);
+  const toast = useToast();
   return (
     <Modal title={title} onClose={onClose}>
-      <p className="text-sm text-mute mb-5">{text}</p>
-      <div className="flex justify-end gap-2">
-        <Btn variant="ghost" onClick={onClose}>Cancel</Btn>
-        <Btn variant="danger" disabled={busy} onClick={async () => { setBusy(true); try { await onConfirm(); } finally { setBusy(false); } }}>{confirmLabel}</Btn>
+      <p className="muted">{text}</p>
+      <div className="modal-actions">
+        <Btn variant="ghost" onClick={onClose}>
+          {t("Cancel")}
+        </Btn>
+        <Btn
+          variant="danger"
+          disabled={busy}
+          onClick={async () => {
+            setBusy(true);
+            try {
+              await onConfirm();
+            } catch (e) {
+              toast("err", message(e));
+            } finally {
+              setBusy(false);
+            }
+          }}
+        >
+          {confirmLabel}
+        </Btn>
       </div>
     </Modal>
   );
 }
-
-// ---------- dates ----------
+export const message = (e: unknown) =>
+  e instanceof Error ? e.message : "Something went wrong.";
+export function ErrorState({
+  error,
+  retry,
+}: {
+  error: string;
+  retry: () => void;
+}) {
+  const { t } = useLanguage();
+  return (
+    <div className="error-state">
+      <AlertCircle size={24} />
+      <p>{t(error)}</p>
+      <Btn variant="ghost" onClick={retry}>
+        {t("Try again")}
+      </Btn>
+    </div>
+  );
+}
 export const mondayOf = (d = new Date()) => {
-  const x = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  const x = new Date(
+    Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()),
+  );
   x.setUTCDate(x.getUTCDate() - ((x.getUTCDay() + 6) % 7));
   return x.toISOString().slice(0, 10);
 };
-export const addDays = (iso: string, n: number) => { const d = new Date(iso + 'T00:00:00Z'); d.setUTCDate(d.getUTCDate() + n); return d.toISOString().slice(0, 10); };
-export const fmtDate = (iso: string) => new Date(iso + 'T00:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', timeZone: 'UTC' });
+export const addDays = (iso: string, n: number) => {
+  const d = new Date(iso + "T00:00:00Z");
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+};
+export const fmtDate = (iso: string, language = "en") =>
+  new Date(iso.length === 10 ? iso + "T00:00:00Z" : iso).toLocaleDateString(
+    language === "ar" ? "ar-PS" : "en-GB",
+    { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" },
+  );
+export async function copyText(text: string) {
+  await navigator.clipboard.writeText(text);
+}
+export const money = (cents: number, language = "en") =>
+  new Intl.NumberFormat(language === "ar" ? "ar-PS" : "en-GB", {
+    style: "currency",
+    currency: "ILS",
+    maximumFractionDigits: 0,
+  }).format(cents / 100);

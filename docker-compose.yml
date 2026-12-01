@@ -1,32 +1,75 @@
+name: postplan-local
 services:
+  frontend:
+    build: {context: ., target: frontend}
+    depends_on:
+      backend: {condition: service_healthy}
+    environment:
+      PORT: 3000
+      HOST: 0.0.0.0
+      POSTPLAN_BACKEND_URL: http://backend:8081
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:?Run npm run setup:docker}
+    ports: ["127.0.0.1:3000:3000"]
+    init: true
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:3000/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+  backend:
+    build: {context: ., target: backend}
+    depends_on:
+      db: {condition: service_healthy}
+      minio: {condition: service_started}
+    environment:
+      DATABASE_URL: postgresql://postplan:${POSTGRES_PASSWORD:?Run npm run setup:docker}@db:5432/postplan
+      INTERNAL_API_TOKEN: ${INTERNAL_API_TOKEN:?Run npm run setup:docker}
+      APP_ORIGIN: http://localhost:3000
+      COOKIE_SECURE: "false"
+      SESSION_TTL_HOURS: 8
+      SESSION_MAX_ACTIVE: 5
+      SEED_DEMO: "true"
+      STORAGE_DRIVER: s3
+      S3_ENDPOINT: http://minio:9000
+      S3_REGION: us-east-1
+      S3_BUCKET: postplan-media
+      S3_ACCESS_KEY_ID: ${S3_ACCESS_KEY_ID:?Run npm run setup:docker}
+      S3_SECRET_ACCESS_KEY: ${S3_SECRET_ACCESS_KEY:?Run npm run setup:docker}
+    init: true
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, node, -e, "fetch('http://127.0.0.1:8081/api/health').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 10s
+      timeout: 5s
+      retries: 20
+      start_period: 20s
   db:
-    image: postgres:16-alpine
+    image: postgres:18-alpine
     environment:
       POSTGRES_DB: postplan
       POSTGRES_USER: postplan
-      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postplan_dev_password}
-    volumes:
-      - pgdata:/var/lib/postgresql/data
-    ports:
-      - "${DB_PORT:-5433}:5432"
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Run npm run setup:docker}
+    volumes: [pgdata:/var/lib/postgresql]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postplan -d postplan"]
+      test: [CMD-SHELL, "pg_isready -U postplan -d postplan"]
       interval: 5s
       timeout: 5s
       retries: 20
-
-  app:
-    build: .
-    depends_on:
-      db:
-        condition: service_healthy
+    security_opt: [no-new-privileges:true]
+  minio:
+    image: minio/minio:RELEASE.2025-04-22T22-12-26Z
+    command: server /data
     environment:
-      PORT: 8080
-      DATABASE_URL: postgres://postplan:${POSTGRES_PASSWORD:-postplan_dev_password}@db:5432/postplan
-      JWT_SECRET: ${JWT_SECRET:-}
-      SEED_DEMO: ${SEED_DEMO:-true}
-    ports:
-      - "${APP_PORT:-8080}:8080"
-
+      MINIO_ROOT_USER: ${S3_ACCESS_KEY_ID:?Run npm run setup:docker}
+      MINIO_ROOT_PASSWORD: ${S3_SECRET_ACCESS_KEY:?Run npm run setup:docker}
+    volumes: [media:/data]
+    security_opt: [no-new-privileges:true]
 volumes:
   pgdata:
+  media:

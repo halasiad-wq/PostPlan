@@ -1,0 +1,84 @@
+Applied migration schema.sql
+Applied migration 002_workspaces.sql
+PostPlan local accounts and records are ready. Existing passwords and edits are preserved.
+✔ legacy upgrade preserves user IDs, password hashes and creates an approved tenant (7384.6219ms)
+✔ migration reruns preserve records and the ledger (6.6792ms)
+PostPlan local accounts and records are ready. Existing passwords and edits are preserved.
+✔ seed reruns preserve modified user data and password hashes (3.6757ms)
+✔ health checks real database availability (1.7423ms)
+✔ private gateway rejects an absent service credential (1.6179ms)
+✔ anonymous sessions cannot read a workspace (4.5398ms)
+✔ session cookies are HttpOnly and SameSite and database tokens are hashed (2.8463ms)
+✔ writes reject a missing CSRF token (3.1411ms)
+✔ writes reject a foreign origin (3.3587ms)
+✔ registration makes an owner with a pending Free workspace and a one-time recovery key (267.2036ms)
+✔ registration rejects role escalation fields (6.1996ms)
+✔ concurrent duplicate email registrations return a conflict rather than an internal error (533.4929ms)
+✔ owner creates a brand and reads the persisted values (9.8495ms)
+✔ brand update changes the same record ID (5.6611ms)
+✔ a second tenant cannot update or delete the brand (7.4568ms)
+✔ editors and viewers cannot create brands (4.9191ms)
+✔ Free plan blocks a second brand (4.821ms)
+✔ owner creates and updates a post through CRUD (28.6868ms)
+✔ post reads and writes are tenant scoped (18.4719ms)
+✔ viewer mutation fails even with a valid session and CSRF token (5.3033ms)
+✔ impossible dates and non-Monday weeks are rejected (7.9301ms)
+✔ editor submits review; owner approves; editor changes return it to Draft (20.8753ms)
+✔ editor cannot approve or edit published posts (16.5104ms)
+✔ pending workspaces may draft but cannot approve or publish (16.583ms)
+✔ suspended workspaces are readable but cannot mutate (5.545ms)
+✔ seven-day local generation saves seven editable drafts atomically (24.3778ms)
+✔ Free quota rejects the entire seven-day plan when only three posts remain (22.2571ms)
+✔ concurrent requests cannot exceed the monthly quota (49.6292ms)
+✔ deleting a post never refunds its monthly usage (12.2969ms)
+✔ the old direct plan-changing endpoint is disabled (3.0947ms)
+✔ billing denies non-owners and cross-workspace checkouts (16.3438ms)
+✔ declining payment keeps the current plan and creates no invoice (14.0674ms)
+✔ successful payment applies server prices and creates exactly one invoice even on replay (17.467ms)
+✔ checkout rejects client-supplied prices (5.3757ms)
+✔ cancellation retains paid access until expiry; downgrade preserves posts (42.0679ms)
+✔ expired subscriptions resolve to Free without a background scheduler (6.5228ms)
+✔ manual metrics require a published post and calculate analytics from stored values (14.5703ms)
+✔ workspace invitations assign an editor and are single use (538.6367ms)
+✔ team deactivation revokes that member’s existing sessions (7.3295ms)
+✔ only platform administrators can review workspaces (13.2274ms)
+✔ template CRUD is tenant scoped and shared templates cannot be edited (20.3162ms)
+✔ valid images are re-encoded and private to the tenant (23.2383ms)
+✔ fake images and viewer uploads are rejected (6.0587ms)
+✔ referenced images cannot be deleted until detached (27.1674ms)
+✔ CSV export escapes formula-leading cells and is scoped (11.4412ms)
+✔ notifications are recipient scoped (10.9481ms)
+✔ removed messaging endpoint returns not found (6.3261ms)
+✔ recovery consumes the one-time key and revokes old sessions (293.2918ms)
+✔ logout invalidates the old cookie on the server (509.5244ms)
+✔ session revocation denies a second signed-in browser (1098.1218ms)
+✔ post and brand deletion completes CRUD without restoring usage (16.4482ms)
+ℹ tests 51
+ℹ suites 0
+ℹ pass 51
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 12220.4839
+✔ public pages and registration link work on a narrow screen (1132.447ms)
+✔ owner can load every workspace page without browser errors (3024.1925ms)
+✔ owner can create, update and delete a brand in the interface (1527.3211ms)
+✔ content creation, editing, review and caption copying are connected (1708.7552ms)
+✔ weekly generation adds seven calendar drafts (1406.1781ms)
+✔ payment success opens a simulated invoice and decline leaves the plan alone (1302.0111ms)
+✔ private image upload, attachment and read are available from the UI (1206.3094ms)
+✔ viewer navigation omits owner pages and post dialogs are read-only (1125.952ms)
+✔ platform administrator has a separate review workspace (1243.7029ms)
+✔ Arabic layout and mobile navigation fit the viewport (1571.7625ms)
+✔ PWA has valid install metadata and caches only public offline assets (1121.9285ms)
+✔ a new worker updates without discarding an open draft (1155.6742ms)
+✔ all recorded page scripts ran without uncaught errors (0.1961ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 48507.2733
